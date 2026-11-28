@@ -1,152 +1,125 @@
 {% extends "base.html" %}
 
-{% block title %}About & Viva Guide - VeritasNews{% endblock %}
+{% block title %}About the Project - VeritasNews{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-10">
         <!-- Heading -->
         <div class="text-center mb-4">
-            <h2 class="fw-bold mb-2">Project Architecture & Viva Guide</h2>
+            <h2 class="fw-bold mb-2">About VeritasNews</h2>
             <p class="text-muted lead fs-6">
-                Technical overview of Natural Language Processing preprocessing, TF-IDF feature extraction, and ML classification.
+                An end-to-end Machine Learning and Natural Language Processing system for detecting misinformation and sensationalized news content.
             </p>
         </div>
 
-        <!-- How It Works (Simple explanation) -->
+        <!-- Project Overview -->
         <div class="card-clean p-4 mb-4">
             <h5 class="fw-bold text-primary mb-3">
-                <i class="bi bi-gear-wide-connected me-2"></i>How the System Works (In Simple Terms)
+                <i class="bi bi-info-circle me-2"></i>Project Overview
             </h5>
             <p class="text-secondary mb-3">
-                When a user submits a news headline or article, the system converts human-written English text into numerical patterns that machine learning models can understand. It follows a multi-stage pipeline:
+                In modern digital media, sensational headlines and misleading reports spread rapidly. VeritasNews evaluates linguistic style, emotional urgency, and syntactic patterns to differentiate credible reporting from clickbait and fabricated news.
             </p>
 
             <div class="row g-3">
                 <div class="col-md-3">
                     <div class="border rounded-3 p-3 h-100 bg-light">
-                        <div class="fw-bold text-dark mb-1">1. Cleaning & Noise Removal</div>
+                        <div class="fw-bold text-dark mb-1">1. Text Cleaning</div>
                         <small class="text-muted">
-                            Converts text to lowercase, removes URLs, HTML tags, punctuation, and numbers to eliminate formatting noise.
+                            Normalizes case, removes URLs, HTML markup, digits, and special characters to clean raw input.
                         </small>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="border rounded-3 p-3 h-100 bg-light">
-                        <div class="fw-bold text-dark mb-1">2. Stopwords & Lemmatization</div>
+                        <div class="fw-bold text-dark mb-1">2. Lemmatization</div>
                         <small class="text-muted">
-                            Removes non-informative words (<em>"the", "is", "at"</em>) and reduces words to their root lemma (<em>"running" &rarr; "run"</em>).
+                            Filters common stopwords and reduces inflected forms to their morphological lemma (e.g. <em>investigating &rarr; investigate</em>).
                         </small>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="border rounded-3 p-3 h-100 bg-light">
-                        <div class="fw-bold text-dark mb-1">3. TF-IDF Vectorization</div>
+                        <div class="fw-bold text-dark mb-1">3. TF-IDF Vectors</div>
                         <small class="text-muted">
-                            Computes unigram & bigram weights. Rare distinctive words carry higher weight while generic terms are scaled down.
+                            Computes unigram & bigram weights. Distinctive vocabulary receives higher importance while ubiquitous terms are scaled down.
                         </small>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="border rounded-3 p-3 h-100 bg-light">
-                        <div class="fw-bold text-dark mb-1">4. Classification & Top Words</div>
+                        <div class="fw-bold text-dark mb-1">4. Classification</div>
                         <small class="text-muted">
-                            The trained model outputs REAL or FAKE with a probability score and highlights the top 5 words influencing the decision.
+                            Trained linear classifiers output probability scores and extract the top keywords that influenced the prediction.
                         </small>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Data-Leakage Fix Explanation (Crucial Viva Point) -->
+        <!-- Dataset Sanitization & Bias Prevention -->
         <div class="card-clean p-4 mb-4 border-start border-4 border-primary">
             <h5 class="fw-bold text-dark mb-2">
-                <i class="bi bi-shield-lock-fill text-primary me-2"></i>Data-Leakage Prevention (FR-5)
+                <i class="bi bi-shield-lock-fill text-primary me-2"></i>Dataset Sanitization & Bias Mitigation
             </h5>
             <p class="text-secondary mb-0">
-                In many public news datasets (such as ISOT from Kaggle), real articles often contain giveaway publisher prefixes like <em>"WASHINGTON (Reuters) -"</em>, which allows a naive model to score ~99% purely by memorizing the word <em>"Reuters"</em> rather than learning genuine linguistic patterns of fake news. Our preprocessing explicitly strips these publisher signatures, and completely ignores <em>subject</em> and <em>date</em> metadata columns to ensure genuine linguistic learning.
+                Public news datasets frequently contain publishing giveaways (such as <em>"WASHINGTON (Reuters) -"</em>). Without rigorous sanitization, models achieve artificially inflated accuracy by memorizing agency names rather than genuine stylistic markers. Our preprocessing pipeline systematically strips source tags and ignores metadata fields like dates and categories to ensure genuine linguistic learning.
             </p>
         </div>
 
-        <!-- Model Comparison & Explainability -->
+        <!-- Evaluated Models -->
         <div class="card-clean p-4 mb-4">
             <h5 class="fw-bold text-dark mb-3">
-                <i class="bi bi-cpu me-2 text-primary"></i>Evaluated Candidate Algorithms
+                <i class="bi bi-cpu me-2 text-primary"></i>Evaluated Algorithms
             </h5>
             <ul class="list-group list-group-flush">
                 <li class="list-group-item px-0">
                     <strong>1. Logistic Regression:</strong>
-                    A linear model applying the sigmoid function to map feature weights to a probability score. Coefficients provide full transparency into which specific words pushed the prediction towards REAL or FAKE.
+                    Maps feature weights through the Sigmoid function to output well-calibrated probabilities. Its linear coefficients provide full interpretability by identifying which words contributed to the classification.
                 </li>
                 <li class="list-group-item px-0">
                     <strong>2. Multinomial Naive Bayes:</strong>
-                    A probabilistic classifier based on Bayes' Theorem with independence assumptions between features. Extremely fast and well-suited for high-dimensional word counts.
+                    A probabilistic algorithm based on Bayes' Theorem with Laplace smoothing, effective for high-dimensional word frequency distributions.
                 </li>
                 <li class="list-group-item px-0">
                     <strong>3. Passive Aggressive Classifier:</strong>
-                    An online margin-based algorithm that updates its weights aggressively upon misclassification and remains passive when a correct prediction is made with sufficient margin.
+                    An online margin-based algorithm that updates decision boundaries upon misclassification and remains stable when predictions meet the required margin.
                 </li>
             </ul>
         </div>
 
-        <!-- Viva Cheat-Sheet -->
-        <div class="card-clean p-4 mb-4 bg-light">
-            <h5 class="fw-bold text-dark mb-3">
-                <i class="bi bi-mortarboard text-success me-2"></i>Viva Quick-Reference Guide
+        <!-- System Limitations -->
+        <div class="card-clean p-4 mb-4">
+            <h5 class="fw-bold text-secondary mb-3">
+                <i class="bi bi-exclamation-octagon me-2"></i>System Scope & Limitations
             </h5>
-            <div class="table-responsive">
-                <table class="table table-bordered bg-white mb-0 rounded-3">
-                    <thead class="table-light">
-                        <tr>
-                            <th>File / Component</th>
-                            <th>Role in Project</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>src/preprocess.py</code></td>
-                            <td>Shared text cleaning, regex cleaning, lowercase, stopwords removal, and NLTK WordNet lemmatization.</td>
-                        </tr>
-                        <tr>
-                            <td><code>src/train.py</code></td>
-                            <td>Loads dataset, prevents data leakage, fits TF-IDF, trains 3 models, selects the best F1 model, and saves artifacts.</td>
-                        </tr>
-                        <tr>
-                            <td><code>src/predict.py</code></td>
-                            <td>Loads model once at startup, validates minimum 20 words, computes confidence and top 5 explainability words.</td>
-                        </tr>
-                        <tr>
-                            <td><code>app.py</code></td>
-                            <td>Flask backend serving Web UI routes and developer REST API (<code>/api/predict</code>).</td>
-                        </tr>
-                        <tr>
-                            <td><code>tests/test_basic.py</code></td>
-                            <td>Automated test suite checking cleaning, validation, REST API, and acceptance criteria.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <ul class="text-secondary mb-0">
+                <li class="mb-2"><strong>Stylistic Classification:</strong> The system identifies rhetorical patterns, sensationalism, and linguistic markers. It does not perform live internet fact-checking.</li>
+                <li class="mb-2"><strong>Language Scope:</strong> Optimized for English news text. Foreign language articles require dedicated tokenizers.</li>
+                <li><strong>Minimum Word Threshold:</strong> A minimum of 20 words is required to provide sufficient TF-IDF feature density for reliable prediction.</li>
+            </ul>
         </div>
 
-        <!-- Developer REST API Documentation (FR-25) -->
+        <!-- Developer REST API Documentation -->
         <div class="card-clean p-4 mb-4">
             <h5 class="fw-bold text-dark mb-2">
-                <i class="bi bi-code-slash text-primary me-2"></i>Developer REST API Reference (FR-25)
+                <i class="bi bi-code-slash text-primary me-2"></i>REST API Reference
             </h5>
             <p class="text-muted small mb-3">
-                For programmatic access or mobile integrations, the system exposes an automated JSON endpoint:
+                VeritasNews provides a JSON endpoint for programmatic text classification:
             </p>
             <div class="border rounded-3 p-3 bg-light">
                 <div class="d-flex align-items-center mb-2">
                     <span class="badge bg-primary me-2">POST</span>
                     <code>/api/predict</code>
                 </div>
-                <div class="small text-secondary mb-2"><strong>Header:</strong> <code>Content-Type: application/json</code></div>
-                <div class="small text-secondary mb-1"><strong>Request Body:</strong></div>
+                <div class="small text-secondary mb-2"><strong>Content-Type:</strong> <code>application/json</code></div>
+                <div class="small text-secondary mb-1"><strong>Request Payload:</strong></div>
                 <pre class="bg-white border p-2 rounded mb-2 small"><code>{
   "text": "The United States Senate passed the infrastructure modernization bill providing transportation grants to states across thirty regional jurisdictions today."
 }</code></pre>
-                <div class="small text-secondary mb-1"><strong>Response (HTTP 200):</strong></div>
+                <div class="small text-secondary mb-1"><strong>Response Payload (HTTP 200):</strong></div>
                 <pre class="bg-white border p-2 rounded mb-0 small"><code>{
   "label": "REAL",
   "confidence": 76.98,

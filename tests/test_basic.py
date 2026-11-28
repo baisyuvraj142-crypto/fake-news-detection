@@ -146,4 +146,4 @@ def test_tc10_web_pages_load(client):
 
     about_resp = client.get("/about")
     assert about_resp.status_code == 200
-    assert b"Viva Quick-Reference Guide" in about_resp.data
+    assert b"About VeritasNews" in about_resp.data

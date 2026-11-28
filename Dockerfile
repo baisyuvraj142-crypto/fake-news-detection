@@ -24,11 +24,8 @@ RUN python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet')
 # Copy application files
 COPY . .
 
-# Pre-warm model and NLTK cache during Docker build
-RUN python -c "from src.predict import predict_news; print('Pre-warm check:', predict_news('The United States Senate passed the infrastructure modernization bill providing transportation grants to states across thirty regional jurisdictions today.'))"
-
 # Expose port
 EXPOSE 5000
 
-# Run with 1 worker, 2 threads, and a 120-second timeout to prevent 502s on Render Free Tier
+# Run with 1 worker, 2 threads, and a 120-second timeout
 CMD exec gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 1 --threads 2 --timeout 120 app:app

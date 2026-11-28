@@ -33,7 +33,7 @@
         <div class="card-clean p-3 text-center h-100">
             <span class="text-muted small fw-semibold text-uppercase">Test Accuracy</span>
             <h3 class="fw-bold text-success mt-2 mb-1">{{ metrics.models[metrics.best_model].accuracy }}%</h3>
-            <span class="small text-success"><i class="bi bi-check2-circle"></i> Exceeds 90% NFR-1 target</span>
+            <span class="small text-success"><i class="bi bi-check2-circle"></i> High Accuracy Standard</span>
         </div>
     </div>
     <div class="col-md-3">
@@ -46,7 +46,7 @@
 </div>
 
 <div class="row g-4">
-    <!-- Comparison Table (FR-23) -->
+    <!-- Comparison Table -->
     <div class="col-lg-7">
         <div class="card-clean p-4 h-100">
             <h5 class="fw-bold mb-3"><i class="bi bi-table text-primary me-2"></i>Models Comparison Table</h5>
@@ -82,12 +82,12 @@
 
             <div class="alert alert-light border mt-3 mb-0 small rounded-3">
                 <strong><i class="bi bi-info-circle me-1"></i> Selection Criterion:</strong>
-                As per specification requirement <strong>FR-16</strong>, the model with the highest F1-score is automatically selected and deployed for online inference.
+                The model with the highest harmonic F1-score is automatically selected and deployed for real-time inference.
             </div>
         </div>
     </div>
 
-    <!-- Confusion Matrix (FR-23) -->
+    <!-- Confusion Matrix -->
     <div class="col-lg-5">
         <div class="card-clean p-4 h-100 text-center">
             <h5 class="fw-bold mb-3"><i class="bi bi-pie-chart text-primary me-2"></i>Confusion Matrix</h5>
