@@ -1,100 +1,104 @@
 {% extends "base.html" %}
 
-{% block title %}Home - Fake News Detector{% endblock %}
+{% block title %}News Authenticity Detector - VeritasNews{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-lg-10">
+    <div class="col-lg-9 col-md-11">
+        
         <!-- Header Hero -->
         <div class="text-center mb-4">
-            <h1 class="display-6 fw-bold text-dark">AI-Powered News Authenticity Detector</h1>
-            <p class="text-muted lead">
-                Classify news headlines and full articles into 
-                <span class="badge bg-success-subtle text-success fw-bold">REAL</span> or 
-                <span class="badge bg-danger-subtle text-danger fw-bold">FAKE</span> 
-                with explainable NLP word features.
+            <h1 class="fw-bold mb-2" style="font-size: 2.25rem; letter-spacing: -0.03em;">
+                News Authenticity Detector
+            </h1>
+            <p class="text-muted lead fs-6 mb-0">
+                Verify headlines and news stories using Classical Machine Learning & Natural Language Processing.
             </p>
         </div>
 
         <!-- Alert Error Message -->
         {% if error_message %}
-        <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
-            <i class="bi bi-exclamation-triangle-fill fs-4 me-3 text-warning"></i>
-            <div>
-                <strong>Notice:</strong> {{ error_message }}
+        <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center shadow-sm rounded-3 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-5 me-2 text-warning"></i>
+            <div class="small fw-medium">
+                {{ error_message }}
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
         {% endif %}
 
         <!-- Input Form Card -->
-        <div class="card p-4 mb-4">
+        <div class="card-clean p-4 mb-4">
             <form method="POST" action="{{ url_for('index') }}" id="newsForm">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <label for="news_text" class="form-label fw-bold mb-0">
-                        <i class="bi bi-newspaper me-1"></i> Paste News Article or Headline:
+                    <label for="news_text" class="form-label fw-bold small text-uppercase text-secondary mb-0">
+                        <i class="bi bi-file-text me-1"></i> Paste Article or Headline
                     </label>
-                    <span id="wordCountBadge" class="badge bg-secondary">0 words (min 20 required)</span>
+                    <span id="wordCountBadge" class="badge rounded-pill bg-light text-secondary border px-3 py-1 fw-semibold small">
+                        0 words (min 20 required)
+                    </span>
                 </div>
 
                 <textarea 
-                    class="form-control mb-3" 
+                    class="form-control input-clean mb-3" 
                     id="news_text" 
                     name="news_text" 
                     rows="6" 
-                    placeholder="Paste the news story here (at least 20 words required for classification)..." 
+                    placeholder="Paste the news story here (minimum 20 words required for reliable analysis)..." 
                     required>{{ input_text }}</textarea>
 
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadSample('real')">
-                            <i class="bi bi-file-earmark-check me-1"></i> Sample Real News
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-1">
+                    <!-- Quick Pre-fill Samples -->
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small text-muted d-none d-sm-inline">Try a sample:</span>
+                        <button type="button" class="btn btn-pill-sample" onclick="loadSample('real')">
+                            <i class="bi bi-check2-circle text-success me-1"></i> Real News
                         </button>
-                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadSample('fake')">
-                            <i class="bi bi-file-earmark-x me-1"></i> Sample Fake News
+                        <button type="button" class="btn btn-pill-sample" onclick="loadSample('fake')">
+                            <i class="bi bi-exclamation-circle text-danger me-1"></i> Clickbait / Fake
                         </button>
                     </div>
 
-                    <div class="d-flex gap-2">
-                        <!-- FR-18: Clear button -->
-                        <button type="button" class="btn btn-outline-danger px-3" onclick="clearForm()">
+                    <!-- Action Buttons -->
+                    <div class="d-flex align-items-center gap-2 ms-auto">
+                        <button type="button" class="btn btn-clean-clear" onclick="clearForm()">
                             <i class="bi bi-trash3 me-1"></i> Clear
                         </button>
-                        <!-- FR-18: Check News button -->
-                        <button type="submit" class="btn btn-primary px-4 fw-semibold" id="submitBtn">
-                            <i class="bi bi-search me-1"></i> Check News
+                        <button type="submit" class="btn btn-primary-clean" id="submitBtn">
+                            <i class="bi bi-shield-check me-1"></i> Verify Authenticity
                         </button>
                     </div>
                 </div>
             </form>
         </div>
 
-        <!-- FR-19 & FR-20 & FR-21: Prediction Result Card -->
+        <!-- Prediction Result Card -->
         {% if prediction %}
-        <div class="card result-card {% if prediction.label == 'REAL' %}result-real{% else %}result-fake{% endif %} p-4 mb-4">
-            <div class="row align-items-center">
+        <div class="result-card-clean {% if prediction.label == 'REAL' %}result-card-real{% else %}result-card-fake{% endif %} mb-4">
+            <div class="row align-items-center g-4">
+                
+                <!-- Left: Status & Confidence -->
                 <div class="col-md-7 border-end-md">
                     <div class="d-flex align-items-center mb-3">
-                        <span class="me-3 fs-5 text-muted">Classification Result:</span>
                         {% if prediction.label == 'REAL' %}
-                        <span class="badge-real d-inline-flex align-items-center">
-                            <i class="bi bi-check-circle-fill me-2"></i> REAL NEWS
-                        </span>
+                        <div class="badge-status-real shadow-sm">
+                            <i class="bi bi-shield-fill-check me-2 fs-5"></i> REAL / AUTHENTIC
+                        </div>
                         {% else %}
-                        <span class="badge-fake d-inline-flex align-items-center">
-                            <i class="bi bi-x-circle-fill me-2"></i> FAKE NEWS
-                        </span>
+                        <div class="badge-status-fake shadow-sm">
+                            <i class="bi bi-shield-fill-x me-2 fs-5"></i> POTENTIALLY FAKE
+                        </div>
                         {% endif %}
                     </div>
 
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <span class="fw-semibold">Model Confidence:</span>
+                    <div class="pe-md-3">
+                        <div class="d-flex justify-content-between align-items-baseline mb-1">
+                            <span class="small fw-semibold text-secondary">Confidence Level</span>
                             <span class="fw-bold {% if prediction.label == 'REAL' %}text-success{% else %}text-danger{% endif %} fs-5">
                                 {{ prediction.confidence }}%
                             </span>
                         </div>
-                        <div class="progress" style="height: 14px;">
+                        <div class="progress progress-clean">
                             <div 
                                 class="progress-bar progress-bar-striped progress-bar-animated {% if prediction.label == 'REAL' %}bg-success{% else %}bg-danger{% endif %}" 
                                 role="progressbar" 
@@ -107,38 +111,31 @@
                     </div>
                 </div>
 
-                <!-- FR-21: Top 5 Explainability Words -->
-                <div class="col-md-5 pt-3 pt-md-0 ps-md-4">
-                    <h6 class="fw-bold text-dark mb-2">
-                        <i class="bi bi-lightbulb text-warning me-1"></i> Key Indicator Keywords
-                    </h6>
+                <!-- Right: Explainability Word Chips -->
+                <div class="col-md-5 ps-md-4">
+                    <div class="small fw-bold text-uppercase text-secondary mb-2">
+                        <i class="bi bi-lightbulb-fill text-warning me-1"></i> Key Indicator Terms
+                    </div>
                     <p class="small text-muted mb-2">
-                        Top words pushing the decision towards <strong>{{ prediction.label }}</strong>:
+                        Words influencing the decision towards <strong>{{ prediction.label }}</strong>:
                     </p>
-                    <div>
+                    <div class="d-flex flex-wrap">
                         {% if prediction.top_words %}
                             {% for word in prediction.top_words %}
-                            <span class="badge-keyword">
-                                <i class="bi bi-tag-fill me-1 text-primary"></i>{{ word }}
+                            <span class="badge-word-chip">
+                                <i class="bi bi-tag-fill me-1 text-primary opacity-75"></i>{{ word }}
                             </span>
                             {% endfor %}
                         {% else %}
-                            <span class="text-muted small">No specific high-weighted keywords identified in vocabulary.</span>
+                            <span class="text-muted small">No distinct high-weight words found.</span>
                         {% endif %}
                     </div>
                 </div>
+
             </div>
         </div>
         {% endif %}
 
-        <!-- Quick API Usage Accordion -->
-        <div class="card p-3">
-            <h6 class="fw-bold mb-1"><i class="bi bi-code-slash text-primary me-2"></i>Developer REST API (FR-25)</h6>
-            <p class="small text-muted mb-2">Send a POST request to <code>/api/predict</code> with JSON body:</p>
-            <pre class="bg-dark text-light p-3 rounded mb-0" style="font-size: 0.85rem;"><code>curl -X POST http://127.0.0.1:5000/api/predict \
-     -H "Content-Type: application/json" \
-     -d '{"text": "The United States Senate passed the infrastructure modernization bill providing transportation grants to states across thirty regional jurisdictions today."}'</code></pre>
-        </div>
     </div>
 </div>
 {% endblock %}
@@ -157,11 +154,12 @@
         const badge = document.getElementById("wordCountBadge");
         
         if (badge) {
-            badge.innerText = `${words} words` + (words < 20 ? " (min 20 required)" : " (ready to check)");
             if (words >= 20) {
-                badge.className = "badge bg-success";
+                badge.className = "badge rounded-pill bg-success text-white px-3 py-1 fw-semibold small shadow-sm";
+                badge.innerHTML = `<i class="bi bi-check-lg me-1"></i>${words} words (Ready to verify)`;
             } else {
-                badge.className = "badge bg-secondary";
+                badge.className = "badge rounded-pill bg-light text-secondary border px-3 py-1 fw-semibold small";
+                badge.innerText = `${words} / 20 words required`;
             }
         }
     }
@@ -175,7 +173,7 @@
     function clearForm() {
         document.getElementById("news_text").value = "";
         updateWordCount();
-        const resultCard = document.querySelector(".result-card");
+        const resultCard = document.querySelector(".result-card-clean");
         if (resultCard) {
             resultCard.style.display = "none";
         }
@@ -187,8 +185,7 @@
         ['input', 'change', 'keyup', 'keydown', 'paste', 'blur', 'focus'].forEach(evt => {
             tx.addEventListener(evt, () => setTimeout(updateWordCount, 20));
         });
-        // Check periodically in case browser autofills or pastes silently
-        setInterval(updateWordCount, 400);
+        setInterval(updateWordCount, 300);
     }
 
     // Add loading feedback on form submit
